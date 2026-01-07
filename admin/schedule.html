@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jadwal Dokter</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/app.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="app-container page">
+      <!-- TOPBAR -->
+      <div class="topbar p-3">
+        <div class="profile-pill d-flex align-items-center gap-3">
+          <div class="avatar" id="avatar">A</div>
+          <div>
+            <div class="fw-semibold" id="adminName">Admin</div>
+            <div class="small-muted">Jadwal Dokter</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER -->
+      <div class="p-3 pb-2">
+        <div class="row g-2">
+          <div class="col-6">
+            <select id="filterPoli" class="form-select">
+              <option value="all">Semua Poli</option>
+              <option value="Poli Umum">Poli Umum</option>
+              <option value="Poli Gigi">Poli Gigi</option>
+              <option value="Poli Mata">Poli Mata</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <select id="filterDay" class="form-select">
+              <option value="all">Semua Hari</option>
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="p-3 pb-5" id="scheduleList"></div>
+
+      <!-- MODAL DETAIL PASIEN -->
+      <div class="modal fade" id="patientModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content card-soft">
+            <div class="modal-header">
+              <h5 class="modal-title">Detail Pasien</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="patientDetail"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAV -->
+      <div class="bottom-nav">
+        <div class="d-flex justify-content-around align-items-end px-2">
+          <a href="./dashboard.html" class="text-center flex-fill">
+            <i class="bi bi-speedometer2"></i>
+            <div>Dashboard</div>
+          </a>
+          <a href="./patients.html" class="text-center flex-fill">
+            <i class="bi bi-people"></i>
+            <div>Pasien</div>
+          </a>
+          <a href="./schedule.html" class="text-center flex-fill active">
+            <i class="bi bi-calendar-event"></i>
+            <div>Jadwal</div>
+          </a>
+          <a href="./chat.html" class="text-center flex-fill">
+            <i class="bi bi-chat-dots"></i>
+            <div>Chat</div>
+          </a>
+          <a href="./settings.html" class="text-center flex-fill">
+            <i class="bi bi-gear"></i>
+            <div>Setting</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="../assets/js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /* ===============================
+       AUTH
+    =============================== */
+      requireRole("admin");
+
+      const user = getAuth();
+      adminName.textContent = user?.name || "Admin";
+      avatar.textContent = initials(user?.name || "A");
+
+      /* ===============================
+       DUMMY DATA
+    =============================== */
+      const schedules = [
+        {
+          doctor: "Dr. Andi",
+          poli: "Poli Umum",
+          day: "Senin",
+          time: "08:00 - 12:00",
+          patients: [
+            { name: "Budi Santoso", status: "Menunggu", age: 34 },
+            { name: "Siti Aminah", status: "Dipanggil", age: 61 },
+          ],
+        },
+        {
+          doctor: "Dr. Sinta",
+          poli: "Poli Gigi",
+          day: "Selasa",
+          time: "09:00 - 13:00",
+          patients: [{ name: "Ahmad Rizki", status: "Menunggu", age: 29 }],
+        },
+      ];
+
+      const list = document.getElementById("scheduleList");
+
+      /* ===============================
+       RENDER
+    =============================== */
+      function render() {
+        const poli = filterPoli.value;
+        const day = filterDay.value;
+
+        list.innerHTML = "";
+
+        const filtered = schedules.filter(
+          (s) =>
+            (poli === "all" || s.poli === poli) &&
+            (day === "all" || s.day === day)
+        );
+
+        if (filtered.length === 0) {
+          list.innerHTML = `
+          <div class="text-center small-muted py-5">
+            Tidak ada jadwal
+          </div>
+        `;
+          return;
+        }
+
+        filtered.forEach((s) => {
+          list.innerHTML += `
+          <div class="card card-soft p-3 mb-3">
+            <div class="fw-semibold">${s.doctor}</div>
+            <div class="small-muted mb-2">
+              ${s.poli} • ${s.day} • ${s.time}
+            </div>
+
+            ${s.patients
+              .map(
+                (p) => `
+              <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                <div>
+                  <div>${p.name}</div>
+                  <div class="small-muted">${p.status}</div>
+                </div>
+                <button
+                  class="btn btn-sm btn-outline-dark"
+                  onclick="openPatient('${p.name}', ${p.age})"
+                >
+                  Detail
+                </button>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+        });
+      }
+
+      /* ===============================
+       DETAIL PASIEN
+    =============================== */
+      function openPatient(name, age) {
+        document.getElementById("patientDetail").innerHTML = `
+        <div><strong>Nama:</strong> ${name}</div>
+        <div><strong>Umur:</strong> ${age} tahun</div>
+        <div><strong>Status:</strong> Terdaftar</div>
+      `;
+        new bootstrap.Modal(document.getElementById("patientModal")).show();
+      }
+
+      filterPoli.onchange = render;
+      filterDay.onchange = render;
+
+      render();
+    </script>
+  </body>
+</html>

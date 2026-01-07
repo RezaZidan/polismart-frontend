@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PoliSmart — Patient | Beranda</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link href="../assets/css/app.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="app-container page">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="p-3">
+          <div
+            class="profile-pill d-flex align-items-center justify-content-between gap-3"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div class="avatar" id="avatar">P</div>
+              <div>
+                <div class="fw-semibold" id="patientName">Patient</div>
+                <div class="small-muted">Selamat datang di PoliSmart</div>
+              </div>
+            </div>
+            <button class="btn btn-outline-dark btn-sm" id="btnLogout">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="p-3 pb-0">
+        <!-- CTA DAFTAR -->
+        <div class="card card-soft p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">Daftar Antrian</div>
+              <div class="small-muted">
+                Isi data sekali, lanjutkan ke tujuan & keluhan
+              </div>
+            </div>
+            <a href="./queue-step1.html" class="btn btn-dark">Daftar</a>
+          </div>
+        </div>
+
+        <!-- KARTU PASIEN + STATUS ANTRIAN -->
+        <div class="row g-3">
+          <!-- KARTU PASIEN -->
+          <div class="col-12 col-md-6">
+            <div class="card card-soft p-3 h-100">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-semibold">Kartu Pasien</div>
+                  <div class="small-muted">ID: PS-2307-1022</div>
+
+                  <div class="mt-2">
+                    <div class="fw-semibold" id="cardName">Nama Pasien</div>
+                    <div class="small-muted">
+                      Usia: <span id="cardAge">21</span> •
+                      <span id="cardGender">Laki-laki</span>
+                    </div>
+                  </div>
+                </div>
+
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=PS-2307-1022"
+                  alt="QR Pasien"
+                  style="border-radius: 10px"
+                />
+              </div>
+
+              <hr />
+
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="small-muted">Gol. Darah</div>
+                  <div class="fw-bold">O</div>
+                </div>
+                <div>
+                  <div class="small-muted">Alergi</div>
+                  <div class="fw-bold">-</div>
+                </div>
+                <div>
+                  <div class="small-muted">BPJS</div>
+                  <div class="fw-bold">Aktif</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATUS ANTRIAN -->
+          <div class="col-12 col-md-6">
+            <div class="card card-soft p-3 h-100">
+              <div class="fw-semibold">Status Antrian</div>
+              <div class="small-muted mb-2">Antrian hari ini</div>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="small-muted">Nomor</div>
+                  <div class="fw-bold fs-4" id="queueNo">-</div>
+                </div>
+                <span class="badge text-bg-secondary" id="queueStatus"
+                  >Belum Daftar</span
+                >
+              </div>
+
+              <div class="mt-3 small-muted" id="queueHint">
+                Silakan daftar untuk mendapatkan nomor antrian
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAPORAN KESEHATAN -->
+        <div class="card card-soft p-3 mt-3">
+          <div class="fw-semibold mb-3">Laporan Kesehatan</div>
+
+          <div class="row g-3">
+            <!-- Detak Jantung -->
+            <div class="col-6">
+              <div class="health-metric">
+                <div class="metric-icon">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-label">Detak Jantung</div>
+                  <div class="metric-value">82 <span>bpm</span></div>
+                  <div class="metric-status text-success">Normal</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tekanan Darah -->
+            <div class="col-6">
+              <div class="health-metric">
+                <div class="metric-icon">
+                  <i class="bi bi-activity"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-label">Tekanan Darah</div>
+                  <div class="metric-value">120/80</div>
+                  <div class="metric-status text-success">Stabil</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Suhu -->
+            <div class="col-6">
+              <div class="health-metric">
+                <div class="metric-icon">
+                  <i class="bi bi-thermometer-half"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-label">Suhu Tubuh</div>
+                  <div class="metric-value">36.6 <span>°C</span></div>
+                  <div class="metric-status text-warning">Normal</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Oksigen -->
+            <div class="col-6">
+              <div class="health-metric">
+                <div class="metric-icon">
+                  <i class="bi bi-lungs"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-label">Oksigen Darah</div>
+                  <div class="metric-value">98 <span>%</span></div>
+                  <div class="metric-status text-success">Baik</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHART -->
+        <div class="card card-soft p-3 mt-3 mb-5">
+          <div class="d-flex justify-content-between mb-2">
+            <div class="fw-semibold">Tren Kesehatan Mingguan</div>
+            <div class="small-muted">SpO₂ & Detak</div>
+          </div>
+          <canvas id="weeklyChart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- TOAST -->
+      <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="successToast" class="toast">
+          <div class="toast-header">
+            <strong class="me-auto">PoliSmart</strong>
+            <button class="btn-close" data-bs-dismiss="toast"></button>
+          </div>
+          <div class="toast-body">Pendaftaran antrian berhasil ✅</div>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAV -->
+      <div class="bottom-nav">
+        <div class="d-flex justify-content-around align-items-end px-2">
+          <a href="./dashboard.html" data-route="home" class="nav-item active">
+            <i class="bi bi-house"></i>
+            <span>Beranda</span>
+          </a>
+
+          <a href="./history.html" data-route="history" class="nav-item">
+            <i class="bi bi-clock-history"></i>
+            <span>Riwayat</span>
+          </a>
+
+          <a href="./recipes.html" data-route="rx" class="nav-item">
+            <i class="bi bi-capsule"></i>
+            <span>Resep</span>
+          </a>
+
+          <a href="./control.html" data-route="control" class="nav-item">
+            <i class="bi bi-calendar-check"></i>
+            <span>Kontrol</span>
+          </a>
+
+          <a href="./chat.html" data-route="chat" class="nav-item">
+            <i class="bi bi-chat-dots"></i>
+            <span>Chat</span>
+          </a>
+
+          <a href="./settings.html" data-route="settings" class="nav-item">
+            <i class="bi bi-gear"></i>
+            <span>Setting</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/patient.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+      requireRole("patient");
+
+      const user = getAuth();
+      patientName.textContent = user.name;
+      avatar.textContent = initials(user.name);
+
+      cardName.textContent = user.name;
+
+      btnLogout.onclick = () => {
+        clearAuth();
+        location.href = "../index.html";
+      };
+
+      const q = getQueue();
+      if (q?.registered) {
+        queueNo.textContent = q.queueNo;
+        queueStatus.textContent = q.status || "Menunggu";
+        queueStatus.className = "badge text-bg-warning";
+        queueHint.textContent = `Tujuan: ${q.tujuan} • ${q.patientType}`;
+      }
+
+      new Chart(weeklyChart, {
+        type: "line",
+        data: {
+          labels: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+          datasets: [
+            { label: "SpO₂", data: [98, 97, 98, 96, 97, 98, 98] },
+            { label: "Detak", data: [80, 82, 78, 85, 83, 81, 82] },
+          ],
+        },
+        options: { plugins: { legend: { position: "bottom" } } },
+      });
+    </script>
+  </body>
+</html>

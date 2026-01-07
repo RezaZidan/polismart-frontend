@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PoliSmart — Daftar Antrian (2)</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/app.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="topbar">
+        <div class="p-3 d-flex align-items-center justify-content-between">
+          <a href="./queue-step1.html" class="btn btn-outline-dark btn-sm"
+            >← Kembali</a
+          >
+          <div class="fw-semibold">Form Antrian (2/2)</div>
+          <div style="width: 84px"></div>
+        </div>
+      </div>
+
+      <div class="p-3">
+        <div class="card card-soft p-3">
+          <div class="fw-semibold mb-2">Tujuan & Keluhan</div>
+
+          <div class="mb-3">
+            <label class="form-label">Tujuan</label>
+            <select id="tujuan" class="form-select">
+              <option value="">Pilih tujuan</option>
+              <option>Poli Umum</option>
+              <option>Poli Gigi</option>
+              <option>Poli Anak</option>
+              <option>Poli Mata</option>
+              <option>Poli THT</option>
+              <option>IGD / Darurat</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Keluhan</label>
+            <textarea
+              id="keluhan"
+              class="form-control"
+              rows="3"
+              placeholder="Contoh: pusing, demam, batuk..."
+            ></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Status Pasien (otomatis)</label>
+            <input id="patientType" class="form-control" disabled value="-" />
+            <div class="form-text">
+              Auto: Lansia jika umur ≥ 60, Prioritas jika pilih IGD/Darurat,
+              selain itu Umum.
+            </div>
+          </div>
+
+          <button id="finish" class="btn btn-dark w-100">Selesai</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/patient.js"></script>
+    <script>
+      requireRole("patient");
+
+      const q = getQueue() || {};
+      const step1 = q.draftStep1;
+
+      if (!step1) {
+        alert("Data step 1 belum ada. Balik dulu ya.");
+        go("./queue-step1.html");
+      }
+
+      const tujuanEl = document.getElementById("tujuan");
+      const keluhanEl = document.getElementById("keluhan");
+      const typeEl = document.getElementById("patientType");
+
+      function refreshType() {
+        const type = determinePatientType({
+          dob: step1.dob,
+          tujuan: tujuanEl.value,
+          keluhan: keluhanEl.value,
+        });
+        typeEl.value = type;
+        return type;
+      }
+
+      tujuanEl.addEventListener("change", refreshType);
+      keluhanEl.addEventListener("input", refreshType);
+
+      // initial
+      refreshType();
+
+      document.getElementById("finish").addEventListener("click", () => {
+        if (!tujuanEl.value || !keluhanEl.value.trim()) {
+          alert("Tujuan dan keluhan wajib diisi.");
+          return;
+        }
+
+        const patientType = refreshType();
+        const queueNo = generateQueueNo();
+
+        // simpan final
+        const finalData = {
+          registered: true,
+          justRegistered: true,
+          queueNo,
+          patientType,
+          tujuan: tujuanEl.value,
+          keluhan: keluhanEl.value.trim(),
+          profile: step1,
+          createdAt: Date.now(),
+        };
+
+        setQueue(finalData);
+        go("./dashboard.html");
+      });
+      addMedical({
+        date: new Date().toLocaleDateString(),
+        poli: tujuanEl.value,
+        keluhan: keluhanEl.value,
+        status: "Berjalan",
+      });
+    </script>
+  </body>
+</html>
